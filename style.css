@@ -1,0 +1,62 @@
+/* Language visibility rules */
+html[lang="en"] .lang-ru { display: none !important; }
+html[lang="ru"] .lang-en { display: none !important; }
+
+/* Base body styles */
+body {
+  background-color: #050505;
+  color: #ededed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Spotlight card styles */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: radial-gradient(350px circle at var(--x, 0px) var(--y, 0px), rgba(129, 140, 248, 0.12), transparent 85%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f1f23;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f2f35;
+}
+
+/* Staggered text keyframe */
+@keyframes fadeInBlur {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}

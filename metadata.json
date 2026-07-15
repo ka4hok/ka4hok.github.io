@@ -1,6 +1,0 @@
-{
-  "name": "Ka4hok Portfolio",
-  "description": "Premium personal portfolio website for Ka4hok, an independent AI developer building modern AI products and experiments.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

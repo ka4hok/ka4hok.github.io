@@ -1,13 +1,1070 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ka4hok — Independent AI Developer</title>
+    <!-- Google Fonts: Inter and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;850&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+              mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Custom styling for spotlights and language toggling -->
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="selection:bg-indigo-500/30 selection:text-white overflow-x-hidden relative">
+    
+    <!-- Premium Ambient Background Glows -->
+    <div class="absolute top-[-10%] right-[-5%] w-[50%] h-[50%] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
+    <div class="absolute top-[30%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-[10%] right-[-10%] w-[45%] h-[45%] bg-blue-600/5 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- Grid Overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#050505]/75 backdrop-blur-xl border-b border-white/5 py-5 px-6 md:px-12 transition-all duration-300">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#hero" class="text-xl font-bold tracking-tighter flex items-center gap-2 cursor-pointer group" id="nav-logo">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+          </span>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 group-hover:to-white transition-all duration-300 font-sans">
+            Ka4hok
+          </span>
+        </a>
+
+        <!-- Desktop navigation -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+          <a href="#projects" id="nav-link-projects" class="transition-all duration-300 hover:text-white relative py-1">
+            <span class="lang-en">Projects</span>
+            <span class="lang-ru">Проекты</span>
+            <div class="nav-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 opacity-0 transition-opacity duration-300"></div>
+          </a>
+          <a href="#about" id="nav-link-about" class="transition-all duration-300 hover:text-white relative py-1">
+            <span class="lang-en">About</span>
+            <span class="lang-ru">Обо мне</span>
+            <div class="nav-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 opacity-0 transition-opacity duration-300"></div>
+          </a>
+          <a href="#roadmap" id="nav-link-roadmap" class="transition-all duration-300 hover:text-white relative py-1">
+            <span class="lang-en">Roadmap</span>
+            <span class="lang-ru">Карта</span>
+            <div class="nav-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 opacity-0 transition-opacity duration-300"></div>
+          </a>
+          <a href="#updates" id="nav-link-updates" class="transition-all duration-300 hover:text-white relative py-1">
+            <span class="lang-en">Updates</span>
+            <span class="lang-ru">Обновления</span>
+            <div class="nav-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 opacity-0 transition-opacity duration-300"></div>
+          </a>
+          <a href="#tech" id="nav-link-tech" class="transition-all duration-300 hover:text-white relative py-1">
+            <span class="lang-en">Stack</span>
+            <span class="lang-ru">Стек</span>
+            <div class="nav-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 opacity-0 transition-opacity duration-300"></div>
+          </a>
+          <a href="#contact" id="nav-link-contact" class="transition-all duration-300 hover:text-white relative py-1">
+            <span class="lang-en">Contact</span>
+            <span class="lang-ru">Контакты</span>
+            <div class="nav-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 opacity-0 transition-opacity duration-300"></div>
+          </a>
+        </div>
+
+        <!-- Lang Selector & Hire Me Button -->
+        <div class="flex items-center gap-4">
+          <div class="flex bg-white/5 p-1 rounded-full border border-white/5 text-[10px] font-mono">
+            <button
+              id="lang-en-btn"
+              onclick="setLang('en')"
+              class="px-2 py-1 rounded-full font-bold transition-all duration-200 bg-white text-black"
+            >
+              EN
+            </button>
+            <button
+              id="lang-ru-btn"
+              onclick="setLang('ru')"
+              class="px-2 py-1 rounded-full font-bold transition-all duration-200 text-gray-400 hover:text-white"
+            >
+              RU
+            </button>
+          </div>
+
+          <a 
+            href="#contact"
+            class="px-5 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-all duration-300 active:scale-95 shadow-sm"
+            id="nav-contact-btn"
+          >
+            <span class="lang-en">Hire Me</span>
+            <span class="lang-ru">Сотрудничество</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Sections -->
+    <main class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-16 space-y-32 md:space-y-48">
+      
+      <!-- HERO SECTION -->
+      <section id="hero" class="min-h-[80vh] flex flex-col justify-center relative pt-8 md:pt-16">
+        <div class="max-w-3xl space-y-6">
+          
+          <!-- Tag Badge -->
+          <div 
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono tracking-wider uppercase"
+            id="hero-tag-badge"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 animate-pulse"></i>
+            <span class="lang-en">Independent AI Developer</span>
+            <span class="lang-ru">Независимый AI-Разработчик</span>
+          </div>
+
+          <!-- Giant Title - Staggered entrance animation applied via JavaScript -->
+          <div class="py-2 overflow-hidden">
+            <h1 
+              id="hero-title"
+              class="text-7xl md:text-9xl font-extrabold tracking-tighter leading-none text-white select-none font-sans"
+            >Ka4hok</h1>
+          </div>
+
+          <!-- Subtitle -->
+          <p 
+            class="text-2xl md:text-4xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-gray-400 font-sans"
+            id="hero-subtitle"
+          >
+            <span class="lang-en">Building AI-powered products.</span>
+            <span class="lang-ru">Создаю продукты на базе искусственного интеллекта.</span>
+          </p>
+
+          <!-- Small Description -->
+          <p 
+            class="text-lg text-gray-400 leading-relaxed max-w-xl font-sans"
+            id="hero-description"
+          >
+            <span class="lang-en">I build modern AI web applications, startup experiments and useful tools powered by artificial intelligence.</span>
+            <span class="lang-ru">Я разрабатываю современные AI веб-приложения, стартап-эксперименты и полезные инструменты, работающие на базе нейросетей.</span>
+          </p>
+
+          <!-- Action Buttons -->
+          <div 
+            class="flex flex-wrap gap-4 pt-4"
+            id="hero-actions"
+          >
+            <a 
+              href="#projects"
+              class="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-all duration-300 flex items-center gap-2 shadow-[0_4px_20px_rgba(255,255,255,0.15)] active:scale-95 group"
+              id="hero-btn-projects"
+            >
+              <span class="lang-en">View Projects</span>
+              <span class="lang-ru">Проекты</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </a>
+            <a 
+              href="https://github.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="px-8 py-4 border border-white/10 bg-white/5 hover:bg-white/10 text-white font-medium rounded-full backdrop-blur-sm transition-all duration-300 flex items-center gap-2 active:scale-95 shadow-sm"
+              id="hero-btn-github"
+            >
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          <!-- DYNAMIC METRIC COUNTERS BLOCK -->
+          <div 
+            class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 max-w-4xl border-t border-b border-white/5 py-8" 
+            id="stats-grid"
+          >
+            <div class="space-y-1">
+              <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                <span class="lang-en">Projects</span>
+                <span class="lang-ru">Проектов</span>
+              </div>
+              <div class="text-3xl font-extrabold text-white flex items-baseline gap-1">
+                <span class="stat-counter" data-target="2">2</span>
+                <span class="text-indigo-400 text-lg">+</span>
+              </div>
+            </div>
+            <div class="space-y-1 border-l border-white/5 pl-4 md:pl-8">
+              <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                <span class="lang-en">Visitors</span>
+                <span class="lang-ru">Посетителей</span>
+              </div>
+              <div class="text-3xl font-extrabold text-white flex items-baseline gap-1 font-mono">
+                <span id="visitor-counter">14,832</span>
+              </div>
+            </div>
+            <div class="space-y-1 border-l border-white/5 pl-4 md:pl-8">
+              <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                <span class="lang-en">Building Since</span>
+                <span class="lang-ru">Разработка с</span>
+              </div>
+              <div class="text-3xl font-extrabold text-white font-mono">2026</div>
+            </div>
+            <div class="space-y-1 border-l border-white/5 pl-4 md:pl-8">
+              <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                <span class="lang-en">Status</span>
+                <span class="lang-ru">Статус</span>
+              </div>
+              <div class="text-sm font-semibold text-emerald-400 flex items-center gap-2 pt-1">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span class="lang-en">Always building</span>
+                <span class="lang-ru">Всегда в процессе создания</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smooth Scroll Indicator -->
+        <a 
+          href="#projects"
+          class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer text-gray-500 hover:text-white transition-colors duration-300 hidden md:flex"
+          id="hero-scroll-indicator"
+        >
+          <span class="text-[10px] font-mono tracking-widest uppercase">
+            <span class="lang-en">Scroll Explore</span>
+            <span class="lang-ru">Листайте вниз</span>
+          </span>
+          <div class="w-6 h-10 rounded-full border-2 border-white/10 p-1 flex justify-center">
+            <div 
+              class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce"
+            ></div>
+          </div>
+        </a>
+      </section>
+
+
+      <!-- FEATURED PROJECTS WITH CURSOR SPOTLIGHT SHINE -->
+      <section id="projects" class="space-y-12 scroll-mt-24">
+        <div class="space-y-4">
+          <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-mono font-semibold" id="projects-section-tag">
+            <span class="lang-en">Featured Portfolio</span>
+            <span class="lang-ru">Избранное Портфолио</span>
+          </h2>
+          <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight" id="projects-section-title">
+            <span class="lang-en">Featured Projects</span>
+            <span class="lang-ru">Проекты</span>
+          </h3>
+          <p class="text-gray-400 max-w-xl" id="projects-section-desc">
+            <span class="lang-en">A curated selection of experiments and live products leveraging cutting-edge intelligence pipelines.</span>
+            <span class="lang-ru">Коллекция экспериментов и работающих продуктов, использующих передовые интеллектуальные конвейеры.</span>
+          </p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="projects-grid">
+          <!-- Card 1: HowMuch AI -->
+          <div
+            id="project-card-howmuch-ai"
+            class="spotlight-card p-6 h-[290px] flex flex-col justify-between rounded-3xl bg-white/[0.03] border border-white/10 hover:border-indigo-500/40 transition-all duration-300 shadow-xl group"
+          >
+            <div class="space-y-5">
+              <!-- Icon & Status -->
+              <div class="flex justify-between items-start">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 inline-flex text-emerald-400">
+                  <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                </div>
+                <span 
+                  class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                >
+                  <span class="lang-en">Live</span>
+                  <span class="lang-ru">Работает</span>
+                </span>
+              </div>
+
+              <!-- Name & Desc -->
+              <div class="space-y-2">
+                <h4 class="text-xl font-bold text-white group-hover:text-indigo-300 transition-colors duration-300">
+                  HowMuch AI
+                </h4>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  <span class="lang-en">AI estimates the real cost of anything including travel, startups, products and services.</span>
+                  <span class="lang-ru">ИИ оценивает реальную стоимость чего угодно, включая поездки, стартапы, девайсы и услуги.</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Footer Action inside Card -->
+            <div class="pt-6 border-t border-white/5 mt-auto flex justify-between items-center relative z-10">
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">
+                <span class="lang-en">Interactive Tool</span>
+                <span class="lang-ru">Интерактивный инструмент</span>
+              </span>
+              
+              <a 
+                href="#howmuch-ai-sandbox"
+                class="p-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-white hover:text-black hover:border-white transition-all duration-300 flex items-center justify-center cursor-pointer"
+                title="Run Live Sandbox Calculator"
+              >
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Travel AI -->
+          <div
+            id="project-card-travel-ai"
+            class="spotlight-card p-6 h-[290px] flex flex-col justify-between rounded-3xl bg-white/[0.03] border border-white/10 hover:border-indigo-500/40 transition-all duration-300 shadow-xl group"
+          >
+            <div class="space-y-5">
+              <!-- Icon & Status -->
+              <div class="flex justify-between items-start">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 inline-flex text-blue-400">
+                  <i data-lucide="plane" class="w-6 h-6"></i>
+                </div>
+                <span 
+                  class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/5 text-gray-500 border border-white/5"
+                >
+                  <span class="lang-en">Coming Soon</span>
+                  <span class="lang-ru">Скоро</span>
+                </span>
+              </div>
+
+              <!-- Name & Desc -->
+              <div class="space-y-2">
+                <h4 class="text-xl font-bold text-white group-hover:text-indigo-300 transition-colors duration-300">
+                  Travel AI
+                </h4>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  <span class="lang-en">AI travel planner that helps users organize trips, discover hidden gems, and manage budgets.</span>
+                  <span class="lang-ru">ИИ-планировщик путешествий, помогающий организовать поездки, находить интересные места и считать расходы.</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Footer Action inside Card -->
+            <div class="pt-6 border-t border-white/5 mt-auto flex justify-between items-center relative z-10">
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">
+                <span class="lang-en">Product Model</span>
+                <span class="lang-ru">Модель продукта</span>
+              </span>
+              
+              <div 
+                class="p-2.5 rounded-full border border-white/5 text-gray-600 cursor-not-allowed flex items-center justify-center"
+              >
+                <i data-lucide="lock" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DYNAMIC HOWMUCH AI SANDBOX DEMO -->
+        <div 
+          id="howmuch-ai-sandbox" 
+          class="p-6 md:p-10 rounded-3xl bg-gradient-to-br from-indigo-950/20 to-purple-950/20 border border-white/10 relative overflow-hidden shadow-2xl scroll-mt-24"
+        >
+          <!-- Decorative mesh glows -->
+          <div class="absolute top-[-50%] right-[-20%] w-[60%] h-[100%] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+          <div class="absolute bottom-[-50%] left-[-20%] w-[60%] h-[100%] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+          <div class="max-w-4xl mx-auto space-y-8 relative z-10">
+            
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-6">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                  <span class="lang-en">Live Demonstration</span>
+                  <span class="lang-ru">Живая Демонстрация</span>
+                </div>
+                <h4 class="text-2xl font-bold tracking-tight">
+                  <span class="lang-en">HowMuch AI Sandbox</span>
+                  <span class="lang-ru">Песочница HowMuch AI</span>
+                </h4>
+                <p class="text-xs text-gray-400">
+                  <span class="lang-en">Estimate the real cost of travel plans, bootstrap SaaS setups, or physical assets in real-time.</span>
+                  <span class="lang-ru">Оцените реальную стоимость поездок, запуска SaaS-стартапов или покупки оборудования в реальном времени.</span>
+                </p>
+              </div>
+              
+              <!-- Category selectors -->
+              <div class="flex bg-white/5 p-1 rounded-full border border-white/10 self-start md:self-auto text-xs font-semibold">
+                <button
+                  id="sandbox-cat-startup"
+                  onclick="selectSandboxCategory('startup')"
+                  class="px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 bg-white text-black shadow-md"
+                >
+                  SaaS
+                </button>
+                <button
+                  id="sandbox-cat-travel"
+                  onclick="selectSandboxCategory('travel')"
+                  class="px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 text-gray-400 hover:text-white"
+                >
+                  <span class="lang-en">Travel</span>
+                  <span class="lang-ru">Поездка</span>
+                </button>
+                <button
+                  id="sandbox-cat-product"
+                  onclick="selectSandboxCategory('product')"
+                  class="px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 text-gray-400 hover:text-white"
+                >
+                  <span class="lang-en">Asset</span>
+                  <span class="lang-ru">Девайс</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Calculator Form -->
+            <form onsubmit="handleCalculate(event)" class="relative">
+              <div class="flex flex-col md:flex-row gap-4">
+                <div class="relative flex-1">
+                  <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-gray-500">
+                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                  </div>
+                  <input
+                    type="text"
+                    id="sandbox-input"
+                    required
+                    placeholder="e.g. Build an AI SaaS platform"
+                    class="w-full bg-black/40 hover:bg-black/60 focus:bg-black/80 border border-white/10 focus:border-indigo-500/50 rounded-2xl py-4 pl-12 pr-4 text-sm text-white placeholder-gray-500 outline-none transition-all duration-300 shadow-inner"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-semibold rounded-2xl flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-indigo-600/10 cursor-pointer"
+                >
+                  <span class="lang-en">Run Pricing AI</span>
+                  <span class="lang-ru">Запустить ИИ-Оценку</span>
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Results display panels with transitions -->
+            <div id="sandbox-results-container" class="min-h-[160px] flex items-center justify-center rounded-2xl border border-white/5 bg-black/20 p-6">
+              
+              <!-- Empty state -->
+              <div id="sandbox-empty-state" class="text-center space-y-2 max-w-sm">
+                <div class="p-3 bg-white/5 rounded-2xl inline-flex text-gray-500 border border-white/5">
+                  <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <h5 class="text-sm font-semibold text-white">
+                  <span class="lang-en">Input custom details or select a preset, then hit 'Run Pricing AI'</span>
+                  <span class="lang-ru">Введите детали запроса или выберите шаблон и нажмите 'Запустить ИИ-Оценку'</span>
+                </h5>
+                <p class="text-xs text-gray-500">
+                  <span class="lang-en">This sandbox models real-world hardware, SaaS stacks, flights, and service overhead indices.</span>
+                  <span class="lang-ru">Песочница моделирует реальное оборудование, стеки SaaS, авиабилеты и накладные расходы.</span>
+                </p>
+              </div>
+
+              <!-- Calculating/Loading state -->
+              <div id="sandbox-loading-state" class="hidden w-full max-w-md text-center space-y-6 py-6">
+                <div class="flex justify-center">
+                  <div class="relative w-12 h-12 flex items-center justify-center">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-20"></span>
+                    <i data-lucide="cpu" class="w-8 h-8 text-indigo-400 animate-spin"></i>
+                  </div>
+                </div>
+                
+                <div class="space-y-2">
+                  <h5 class="text-sm font-semibold text-indigo-400 tracking-wider uppercase font-mono">
+                    <span class="lang-en">Estimating...</span>
+                    <span class="lang-ru">Оценка...</span>
+                  </h5>
+                  <div class="w-full bg-white/5 rounded-full h-1.5 overflow-hidden">
+                    <div id="sandbox-progress" class="bg-indigo-500 h-1.5 rounded-full w-0 transition-all duration-300"></div>
+                  </div>
+                </div>
+                
+                <!-- Terminal message outputs -->
+                <p id="sandbox-terminal-log" class="text-xs font-mono text-gray-500 tracking-tight h-4"></p>
+              </div>
+
+              <!-- Output Results -->
+              <div id="sandbox-output-state" class="hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-2">
+                <!-- Left panel: Big total cost -->
+                <div class="lg:col-span-5 p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-4 text-center lg:text-left h-full flex flex-col justify-center">
+                  <div class="space-y-1">
+                    <span id="sandbox-result-period" class="text-[10px] font-mono uppercase text-indigo-400 tracking-widest"></span>
+                    <h5 id="sandbox-result-title" class="text-lg font-bold text-white tracking-tight truncate"></h5>
+                  </div>
+                  <div class="text-5xl md:text-6xl font-black text-white flex items-center justify-center lg:justify-start gap-1 font-mono tracking-tight">
+                    <span id="sandbox-result-currency" class="text-indigo-400 font-medium text-3xl md:text-4xl">$</span>
+                    <span id="sandbox-result-total">0</span>
+                  </div>
+                  <div class="text-xs text-gray-500 flex items-center justify-center lg:justify-start gap-1.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span class="lang-en">Grounding calibration passed</span>
+                    <span class="lang-ru">Данные верифицированы</span>
+                  </div>
+                </div>
+
+                <!-- Right panel: Breakdown bars and recommendations -->
+                <div class="lg:col-span-7 space-y-6">
+                  <div class="space-y-4">
+                    <h6 id="sandbox-breakdown-title" class="text-xs font-mono uppercase text-gray-400 tracking-widest border-b border-white/5 pb-2"></h6>
+                    
+                    <!-- Rows Container -->
+                    <div id="sandbox-breakdown-rows" class="space-y-3">
+                      <!-- Dynamically rendered via JS -->
+                    </div>
+                  </div>
+
+                  <!-- Advice box -->
+                  <div class="p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/10 flex items-start gap-3">
+                    <div class="p-1.5 bg-indigo-500/10 rounded-lg text-indigo-400 shrink-0">
+                      <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <p id="sandbox-result-tip" class="text-xs text-gray-400 leading-relaxed"></p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT ME SECTION -->
+      <section id="about" class="space-y-12 scroll-mt-24">
+        <div class="space-y-4">
+          <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-mono font-semibold" id="about-section-tag">
+            <span class="lang-en">The Architect</span>
+            <span class="lang-ru">Архитектор</span>
+          </h2>
+          <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight" id="about-section-title">
+            <span class="lang-en">About Me</span>
+            <span class="lang-ru">Обо мне</span>
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch" id="about-grid">
+          <!-- Bio block -->
+          <div class="lg:col-span-7 p-6 md:p-8 rounded-3xl bg-white/[0.02] border border-white/5 space-y-6 flex flex-col justify-between">
+            <div class="space-y-4 text-base md:text-lg text-gray-400 leading-relaxed font-sans">
+              <p class="font-bold text-white text-xl">
+                <span class="lang-en">Hi! I'm Ka4hok.</span>
+                <span class="lang-ru">Привет! Я Ka4hok.</span>
+              </p>
+              <p>
+                <span class="lang-en">I enjoy building AI-powered web applications and experimenting with startup ideas.</span>
+                <span class="lang-ru">Мне нравится создавать веб-приложения на базе искусственного интеллекта и экспериментировать с идеями для стартапов.</span>
+              </p>
+              <p class="text-sm md:text-base">
+                <span class="lang-en">My goal is to create useful products that people actually enjoy using. I pair modern machine learning pipelines with high-fidelity, high-speed frontend designs.</span>
+                <span class="lang-ru">Моя цель — создавать полезные продукты, которыми людям действительно приятно пользоваться. Я объединяю современные конвейеры машинного обучения с высокоточным и быстрым дизайном.</span>
+              </p>
+            </div>
+            
+            <div class="pt-6 border-t border-white/5 flex items-center justify-between">
+              <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                <span class="lang-en">Primary Channels</span>
+                <span class="lang-ru">Основные Каналы</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300" title="GitHub">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a href="mailto:contact@ka4hok.ai" class="text-gray-400 hover:text-white transition-colors duration-300" title="Email">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats box -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-colors duration-300">
+              <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i>
+              <div class="space-y-1 mt-6">
+                <div class="text-2xl font-bold text-white">2026</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-wider font-mono">
+                  <span class="lang-en">ESTABLISHED</span>
+                  <span class="lang-ru">ОСНОВАНО В</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-colors duration-300">
+              <i data-lucide="cpu" class="w-5 h-5 text-purple-400"></i>
+              <div class="space-y-1 mt-6">
+                <div class="text-2xl font-bold text-white">2</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-wider font-mono">
+                  <span class="lang-en">ACTIVE CORE</span>
+                  <span class="lang-ru">АКТИВНЫХ ЯДЕРА</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-colors duration-300">
+              <i data-lucide="layers" class="w-5 h-5 text-emerald-400"></i>
+              <div class="space-y-1 mt-6">
+                <div class="text-2xl font-bold text-white">12+</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-wider font-mono">
+                  <span class="lang-en">PIPELINES</span>
+                  <span class="lang-ru">AI-КОНВЕЙЕРОВ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-colors duration-300">
+              <i data-lucide="globe" class="w-5 h-5 text-amber-400"></i>
+              <div class="space-y-1 mt-6">
+                <div class="text-2xl font-bold text-white">100%</div>
+                <div class="text-[10px] text-gray-500 uppercase tracking-wider font-mono">
+                  <span class="lang-en">INDEPENDENT</span>
+                  <span class="lang-ru">НЕЗАВИСИМОСТЬ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT ROADMAP SECTION -->
+      <section id="roadmap" class="space-y-12 scroll-mt-24">
+        <div class="space-y-4">
+          <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-mono font-semibold" id="roadmap-section-tag">
+            <span class="lang-en">Product Life Cycle</span>
+            <span class="lang-ru">Жизненный Цикл Продуктов</span>
+          </h2>
+          <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight" id="roadmap-section-title">
+            <span class="lang-en">Product Roadmap</span>
+            <span class="lang-ru">Дорожная Карта</span>
+          </h3>
+          <p class="text-gray-400 max-w-xl" id="roadmap-section-desc">
+            <span class="lang-en">Here is my real-time development vector. I continually iterate, test, and release modular utility nodes.</span>
+            <span class="lang-ru">Мой вектор развития в реальном времени. Я постоянно улучшаю, тестирую и выпускаю новые модули.</span>
+          </p>
+        </div>
+
+        <!-- Roadmap Timeline Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="roadmap-grid">
+          <!-- Item 1 -->
+          <div class="p-6 rounded-3xl bg-white/[0.02] border border-white/5 flex flex-col justify-between space-y-6 hover:border-indigo-500/10 transition-colors duration-300">
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono uppercase tracking-wider">
+                  <span class="lang-en">Completed</span>
+                  <span class="lang-ru">Выполнено</span>
+                </span>
+                <span class="text-xs font-mono text-gray-500">Node #01</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">
+                <span class="lang-en">HowMuch AI Core Launch</span>
+                <span class="lang-ru">Запуск ядра HowMuch AI</span>
+              </h4>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                <span class="lang-en">Implemented multi-source search grounding and semantic pricing formulas to provide instant real-world expense models.</span>
+                <span class="lang-ru">Реализованы формулы семантического ценообразования для мгновенного построения реальных финансовых моделей.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-6 rounded-3xl bg-white/[0.02] border border-white/5 flex flex-col justify-between space-y-6 hover:border-indigo-500/10 transition-colors duration-300">
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-mono uppercase tracking-wider">
+                  <span class="lang-en">In Progress</span>
+                  <span class="lang-ru">В процессе</span>
+                </span>
+                <span class="text-xs font-mono text-gray-500">Node #02</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">
+                <span class="lang-en">Travel AI Multi-Agent Engine</span>
+                <span class="lang-ru">Мультиагентный движок Travel AI</span>
+              </h4>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                <span class="lang-en">Designing agent swarms to negotiate, map, and output structured multi-day visual travel boards dynamically.</span>
+                <span class="lang-ru">Проектирование сети агентов для ведения переговоров, построения карт и динамической выдачи подробных планов поездок.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-6 rounded-3xl bg-white/[0.02] border border-white/5 flex flex-col justify-between space-y-6 hover:border-indigo-500/10 transition-colors duration-300">
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded bg-white/5 border border-white/5 text-gray-500 text-[10px] font-mono uppercase tracking-wider">
+                  <span class="lang-en">Planned</span>
+                  <span class="lang-ru">В планах</span>
+                </span>
+                <span class="text-xs font-mono text-gray-500">Node #03</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">
+                <span class="lang-en">Startup Project #3</span>
+                <span class="lang-ru">Стартап-Проект №3</span>
+              </h4>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                <span class="lang-en">Undisclosed AI utility centering high-efficiency code automation and instant micro-site generation.</span>
+                <span class="lang-ru">Закрытый ИИ-инструмент для высокоэффективной автоматизации разработки кода и генерации микро-сайтов.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LATEST UPDATES (CHANGELOG) -->
+      <section id="updates" class="space-y-12 scroll-mt-24">
+        <div class="space-y-4">
+          <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-mono font-semibold" id="updates-section-tag">
+            <span class="lang-en">Changelog Vector</span>
+            <span class="lang-ru">Вектор Изменений</span>
+          </h2>
+          <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight" id="updates-section-title">
+            <span class="lang-en">Latest Updates</span>
+            <span class="lang-ru">Последние Обновления</span>
+          </h3>
+          <p class="text-gray-400 max-w-xl" id="updates-section-desc">
+            <span class="lang-en">Chronicle of public launches, system calibrations, and planned upgrades.</span>
+            <span class="lang-ru">Хроника публичных запусков, калибровки систем и планируемых улучшений.</span>
+          </p>
+        </div>
+
+        <div class="space-y-6 max-w-4xl" id="updates-list">
+          <!-- Item 1 -->
+          <div class="p-6 rounded-2xl bg-white/[0.01] hover:bg-white/[0.02] border border-white/5 flex flex-col md:flex-row md:items-start justify-between gap-6 transition-all duration-300">
+            <div class="space-y-1 shrink-0">
+              <span class="text-xs font-mono text-gray-500">
+                <span class="lang-en">July 2026</span>
+                <span class="lang-ru">Июль 2026</span>
+              </span>
+            </div>
+            <div class="space-y-2 flex-1 md:border-l md:border-white/5 md:pl-8">
+              <div class="flex items-center gap-3">
+                <h4 class="text-lg font-bold text-white">
+                  <span class="lang-en">Released HowMuch AI</span>
+                  <span class="lang-ru">Запуск HowMuch AI</span>
+                </h4>
+                <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span class="lang-en">Launch</span>
+                  <span class="lang-ru">Запуск</span>
+                </span>
+              </div>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                <span class="lang-en">Officially introduced HowMuch AI, a pricing intelligence tool utilizing machine learning formulas and real-time grounding.</span>
+                <span class="lang-ru">Официальный релиз HowMuch AI — интеллектуального калькулятора расходов на базе ML-формул и данных в реальном времени.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-6 rounded-2xl bg-white/[0.01] hover:bg-white/[0.02] border border-white/5 flex flex-col md:flex-row md:items-start justify-between gap-6 transition-all duration-300">
+            <div class="space-y-1 shrink-0">
+              <span class="text-xs font-mono text-gray-500">
+                <span class="lang-en">Active Now</span>
+                <span class="lang-ru">Сейчас</span>
+              </span>
+            </div>
+            <div class="space-y-2 flex-1 md:border-l md:border-white/5 md:pl-8">
+              <div class="flex items-center gap-3">
+                <h4 class="text-lg font-bold text-white">
+                  <span class="lang-en">Working on Travel AI</span>
+                  <span class="lang-ru">Разработка Travel AI</span>
+                </h4>
+                <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <span class="lang-en">Active</span>
+                  <span class="lang-ru">В процессе</span>
+                </span>
+              </div>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                <span class="lang-en">Refining multi-agent neural engines to construct complex itinerary maps and automated expense allocations.</span>
+                <span class="lang-ru">Калибровка нейросетевых агентов для построения сложных интерактивных маршрутов и автоматического распределения бюджета.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-6 rounded-2xl bg-white/[0.01] hover:bg-white/[0.02] border border-white/5 flex flex-col md:flex-row md:items-start justify-between gap-6 transition-all duration-300">
+            <div class="space-y-1 shrink-0">
+              <span class="text-xs font-mono text-gray-500">
+                <span class="lang-en">Coming Soon</span>
+                <span class="lang-ru">Скоро</span>
+              </span>
+            </div>
+            <div class="space-y-2 flex-1 md:border-l md:border-white/5 md:pl-8">
+              <div class="flex items-center gap-3">
+                <h4 class="text-lg font-bold text-white">
+                  <span class="lang-en">New project coming soon...</span>
+                  <span class="lang-ru">Новый секретный проект...</span>
+                </h4>
+                <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-white/5 text-gray-400 border border-white/5">
+                  <span class="lang-en">Pipeline</span>
+                  <span class="lang-ru">В планах</span>
+                </span>
+              </div>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                <span class="lang-en">Brainstorming and prototyping next-generation utility interfaces. Stay connected on GitHub.</span>
+                <span class="lang-ru">Исследование и прототипирование интеллектуальных интерфейсов нового поколения. Следите за обновлениями в GitHub.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECH STACK SECTION -->
+      <section id="tech" class="space-y-12 scroll-mt-24">
+        <div class="space-y-4">
+          <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-mono font-semibold" id="tech-section-tag">
+            <span class="lang-en">Engine Mechanics</span>
+            <span class="lang-ru">Технический Движок</span>
+          </h2>
+          <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight" id="tech-section-title">
+            <span class="lang-en">Tech Stack</span>
+            <span class="lang-ru">Стек Технологий</span>
+          </h3>
+          <p class="text-gray-400 max-w-xl" id="tech-section-desc">
+            <span class="lang-en">Curated frameworks and development components calibrated for absolute performance and seamless experience.</span>
+            <span class="lang-ru">Подобранные фреймворки и компоненты разработки, откалиброванные для максимальной производительности и безупречного опыта.</span>
+          </p>
+        </div>
+
+        <!-- Tech items grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="tech-grid">
+          <!-- Item 1 -->
+          <div class="p-5 rounded-2xl bg-white/[0.01] hover:bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-all duration-300 text-center h-[130px] shadow-lg">
+            <div class="mx-auto p-2 bg-sky-500/10 rounded-xl text-sky-400 inline-block">
+              <i data-lucide="code" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">React</div>
+              <div class="text-[10px] text-gray-500 mt-1 uppercase font-mono tracking-widest">
+                <span class="lang-en">Architecture</span>
+                <span class="lang-ru">Архитектура</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-5 rounded-2xl bg-white/[0.01] hover:bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-all duration-300 text-center h-[130px] shadow-lg">
+            <div class="mx-auto p-2 bg-blue-500/10 rounded-xl text-blue-500 inline-block">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">TypeScript</div>
+              <div class="text-[10px] text-gray-500 mt-1 uppercase font-mono tracking-widest">
+                <span class="lang-en">Type Safety</span>
+                <span class="lang-ru">Строгая типизация</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-5 rounded-2xl bg-white/[0.01] hover:bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-all duration-300 text-center h-[130px] shadow-lg">
+            <div class="mx-auto p-2 bg-purple-500/10 rounded-xl text-purple-400 inline-block">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">AI / LLMs</div>
+              <div class="text-[10px] text-gray-500 mt-1 uppercase font-mono tracking-widest">
+                <span class="lang-en">Neural Pipelines</span>
+                <span class="lang-ru">Нейросети и LLM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="p-5 rounded-2xl bg-white/[0.01] hover:bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-all duration-300 text-center h-[130px] shadow-lg">
+            <div class="mx-auto p-2 bg-amber-500/10 rounded-xl text-amber-500 inline-block">
+              <i data-lucide="server" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">Firebase</div>
+              <div class="text-[10px] text-gray-500 mt-1 uppercase font-mono tracking-widest">
+                <span class="lang-en">Cloud Stack</span>
+                <span class="lang-ru">Облачный бэкенд</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="p-5 rounded-2xl bg-white/[0.01] hover:bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-all duration-300 text-center h-[130px] shadow-lg">
+            <div class="mx-auto p-2 bg-neutral-500/10 rounded-xl text-neutral-400 inline-block">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">GitHub</div>
+              <div class="text-[10px] text-gray-500 mt-1 uppercase font-mono tracking-widest">
+                <span class="lang-en">Repository</span>
+                <span class="lang-ru">Репозиторий</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="p-5 rounded-2xl bg-white/[0.01] hover:bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-all duration-300 text-center h-[130px] shadow-lg">
+            <div class="mx-auto p-2 bg-indigo-500/10 rounded-xl text-indigo-400 inline-block">
+              <i data-lucide="globe" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">Modern Web</div>
+              <div class="text-[10px] text-gray-500 mt-1 uppercase font-mono tracking-widest">
+                <span class="lang-en">UI / Aesthetics</span>
+                <span class="lang-ru">Премиум дизайн</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT & CONNECTIONS SECTION -->
+      <section id="contact" class="space-y-12 scroll-mt-24">
+        <div class="space-y-4">
+          <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-mono font-semibold" id="contact-section-tag">
+            <span class="lang-en">Inquiries & Channels</span>
+            <span class="lang-ru">Запросы и Контакты</span>
+          </h2>
+          <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight" id="contact-section-title">
+            <span class="lang-en">Contact & Connections</span>
+            <span class="lang-ru">Связаться со мной</span>
+          </h3>
+          <p class="text-gray-400 max-w-xl" id="contact-section-desc">
+            <span class="lang-en">Interested in a project partnership, startup consultation, or custom AI product implementation? Message below.</span>
+            <span class="lang-ru">Интересует партнерство по проектам, консультации по стартапам или создание кастомного AI-продукта? Напишите мне.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch" id="contact-grid">
+          <!-- Left info sidebar -->
+          <div class="lg:col-span-5 p-6 md:p-8 rounded-3xl bg-white/[0.02] border border-white/5 flex flex-col justify-between space-y-8">
+            <div class="space-y-6">
+              <h4 class="text-lg font-bold text-white tracking-tight">
+                <span class="lang-en">Direct Transmission</span>
+                <span class="lang-ru">Прямая Линия связи</span>
+              </h4>
+              
+              <div class="space-y-4">
+                <div class="flex items-center gap-4">
+                  <div class="p-3 bg-indigo-500/10 rounded-xl text-indigo-400">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                      <span class="lang-en">Primary Route</span>
+                      <span class="lang-ru">Основной Маршрут</span>
+                    </div>
+                    <div class="text-sm font-semibold text-white">contact@ka4hok.ai</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="p-3 bg-purple-500/10 rounded-xl text-purple-400">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                      <span class="lang-en">Active Channels</span>
+                      <span class="lang-ru">Активные каналы</span>
+                    </div>
+                    <div class="text-sm font-semibold text-white">GitHub / LinkedIn</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              onclick="handleCopyEmail()"
+              class="w-full py-4 rounded-xl border border-white/10 hover:border-indigo-500/30 bg-white/5 hover:bg-white/10 text-white font-semibold flex items-center justify-center gap-2 transition-all duration-300 active:scale-98 group cursor-pointer"
+            >
+              <i id="copy-icon" data-lucide="copy" class="w-4 h-4"></i>
+              <span id="copy-btn-text" class="lang-en">Copy Email Route</span>
+              <span id="copy-btn-text-ru" class="lang-ru">Скопировать Email</span>
+            </button>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 p-6 md:p-8 rounded-3xl bg-white/[0.02] border border-white/5 relative">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <input
+                    type="text"
+                    id="contact-name"
+                    required
+                    placeholder="Your Name"
+                    class="w-full bg-black/40 border border-white/5 focus:border-indigo-500/50 rounded-xl py-3.5 px-4 text-sm text-white placeholder-gray-500 outline-none transition-colors duration-300"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <input
+                    type="email"
+                    id="contact-email"
+                    required
+                    placeholder="Email Address"
+                    class="w-full bg-black/40 border border-white/5 focus:border-indigo-500/50 rounded-xl py-3.5 px-4 text-sm text-white placeholder-gray-500 outline-none transition-colors duration-300"
+                  />
+                </div>
+              </div>
+              
+              <div class="space-y-2">
+                <textarea
+                  id="contact-message"
+                  required
+                  rows="4"
+                  placeholder="Your Message"
+                  class="w-full bg-black/40 border border-white/5 focus:border-indigo-500/50 rounded-xl py-3.5 px-4 text-sm text-white placeholder-gray-500 outline-none transition-colors duration-300 resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="contact-submit-btn"
+                class="w-full py-4 bg-white hover:bg-gray-200 active:scale-98 text-black font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-lg shadow-white/5"
+              >
+                <span class="lang-en">Submit Inquiries</span>
+                <span class="lang-ru">Отправить запрос</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Success State Panel -->
+            <div 
+              id="contact-success-panel" 
+              class="absolute inset-0 bg-[#050505]/95 backdrop-blur-md rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-4 hidden"
+            >
+              <div class="p-4 bg-emerald-500/10 rounded-2xl text-emerald-400 border border-emerald-500/20">
+                <i data-lucide="check" class="w-8 h-8"></i>
+              </div>
+              <h4 class="text-2xl font-bold text-white tracking-tight">
+                <span class="lang-en">Transmission Complete</span>
+                <span class="lang-ru">Передача завершена</span>
+              </h4>
+              <p class="text-sm text-gray-400 max-w-sm leading-relaxed">
+                <span class="lang-en">Your inquiry has been logged successfully. I will reach out shortly.</span>
+                <span class="lang-ru">Ваш запрос успешно зарегистрирован. Я свяжусь с вами в ближайшее время.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 text-center text-xs text-gray-500 space-y-2">
+      <p class="font-mono">
+        <span class="lang-en">Made with ❤️ by</span>
+        <span class="lang-ru">Сделано с ❤️ от</span>
+        <span class="text-white">Ka4hok</span> © 2026
+      </p>
+      <p class="text-[10px] tracking-wider uppercase text-gray-600 font-mono">
+        <span class="lang-en">Independent AI Systems Vector</span>
+        <span class="lang-ru">Вектор Независимых Систем ИИ</span>
+      </p>
+    </footer>
+
+    <!-- Lucide Icons initialization -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
   </body>
 </html>
-
