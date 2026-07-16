@@ -185,7 +185,7 @@
 
           <!-- DYNAMIC METRIC COUNTERS BLOCK -->
           <div 
-            class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 max-w-4xl border-t border-b border-white/5 py-8" 
+            class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 max-w-4xl border-t border-b border-white/5 py-8" 
             id="stats-grid"
           >
             <div class="space-y-1">
@@ -198,23 +198,14 @@
                 <span class="text-indigo-400 text-lg">+</span>
               </div>
             </div>
-            <div class="space-y-1 border-l border-white/5 pl-4 md:pl-8">
-              <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
-                <span class="lang-en">Visitors</span>
-                <span class="lang-ru">Посетителей</span>
-              </div>
-              <div class="text-3xl font-extrabold text-white flex items-baseline gap-1 font-mono">
-                <span id="visitor-counter">14,832</span>
-              </div>
-            </div>
-            <div class="space-y-1 border-l border-white/5 pl-4 md:pl-8">
+            <div class="space-y-1 sm:border-l sm:border-white/5 sm:pl-8">
               <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
                 <span class="lang-en">Building Since</span>
                 <span class="lang-ru">Разработка с</span>
               </div>
               <div class="text-3xl font-extrabold text-white font-mono">2026</div>
             </div>
-            <div class="space-y-1 border-l border-white/5 pl-4 md:pl-8">
+            <div class="space-y-1 sm:border-l sm:border-white/5 sm:pl-8">
               <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
                 <span class="lang-en">Status</span>
                 <span class="lang-ru">Статус</span>
@@ -280,12 +271,20 @@
                 <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 inline-flex text-emerald-400">
                   <i data-lucide="dollar-sign" class="w-6 h-6"></i>
                 </div>
-                <span 
-                  class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                >
-                  <span class="lang-en">Live</span>
-                  <span class="lang-ru">Работает</span>
-                </span>
+                <div class="flex gap-2">
+                  <span 
+                    class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                  >
+                    <span class="lang-en">Live</span>
+                    <span class="lang-ru">Работает</span>
+                  </span>
+                  <span 
+                    class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20"
+                  >
+                    <span class="lang-en">Beta (Refining)</span>
+                    <span class="lang-ru">Бета (Дорабатывается)</span>
+                  </span>
+                </div>
               </div>
 
               <!-- Name & Desc -->
@@ -303,16 +302,20 @@
             <!-- Footer Action inside Card -->
             <div class="pt-6 border-t border-white/5 mt-auto flex justify-between items-center relative z-10">
               <span class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">
-                <span class="lang-en">Interactive Tool</span>
-                <span class="lang-ru">Интерактивный инструмент</span>
+                <span class="lang-en">External Web App</span>
+                <span class="lang-ru">Внешнее веб-приложение</span>
               </span>
               
               <a 
-                href="#howmuch-ai-sandbox"
-                class="p-2.5 rounded-full border border-white/10 bg-white/5 text-white hover:bg-white hover:text-black hover:border-white transition-all duration-300 flex items-center justify-center cursor-pointer"
-                title="Run Live Sandbox Calculator"
+                href="https://howmuch-ai.lovable.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 text-xs font-semibold rounded-full border border-white/10 bg-indigo-500/10 text-white hover:bg-white hover:text-black hover:border-white transition-all duration-300 flex items-center gap-1.5 cursor-pointer"
+                title="Open HowMuch AI Website"
               >
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span class="lang-en">Open App</span>
+                <span class="lang-ru">Открыть</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
             </div>
           </div>
@@ -363,175 +366,6 @@
             </div>
           </div>
         </div>
-
-        <!-- DYNAMIC HOWMUCH AI SANDBOX DEMO -->
-        <div 
-          id="howmuch-ai-sandbox" 
-          class="p-6 md:p-10 rounded-3xl bg-gradient-to-br from-indigo-950/20 to-purple-950/20 border border-white/10 relative overflow-hidden shadow-2xl scroll-mt-24"
-        >
-          <!-- Decorative mesh glows -->
-          <div class="absolute top-[-50%] right-[-20%] w-[60%] h-[100%] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none"></div>
-          <div class="absolute bottom-[-50%] left-[-20%] w-[60%] h-[100%] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-
-          <div class="max-w-4xl mx-auto space-y-8 relative z-10">
-            
-            <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-6">
-              <div class="space-y-1">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-wider">
-                  <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-                  <span class="lang-en">Live Demonstration</span>
-                  <span class="lang-ru">Живая Демонстрация</span>
-                </div>
-                <h4 class="text-2xl font-bold tracking-tight">
-                  <span class="lang-en">HowMuch AI Sandbox</span>
-                  <span class="lang-ru">Песочница HowMuch AI</span>
-                </h4>
-                <p class="text-xs text-gray-400">
-                  <span class="lang-en">Estimate the real cost of travel plans, bootstrap SaaS setups, or physical assets in real-time.</span>
-                  <span class="lang-ru">Оцените реальную стоимость поездок, запуска SaaS-стартапов или покупки оборудования в реальном времени.</span>
-                </p>
-              </div>
-              
-              <!-- Category selectors -->
-              <div class="flex bg-white/5 p-1 rounded-full border border-white/10 self-start md:self-auto text-xs font-semibold">
-                <button
-                  id="sandbox-cat-startup"
-                  onclick="selectSandboxCategory('startup')"
-                  class="px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 bg-white text-black shadow-md"
-                >
-                  SaaS
-                </button>
-                <button
-                  id="sandbox-cat-travel"
-                  onclick="selectSandboxCategory('travel')"
-                  class="px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 text-gray-400 hover:text-white"
-                >
-                  <span class="lang-en">Travel</span>
-                  <span class="lang-ru">Поездка</span>
-                </button>
-                <button
-                  id="sandbox-cat-product"
-                  onclick="selectSandboxCategory('product')"
-                  class="px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 text-gray-400 hover:text-white"
-                >
-                  <span class="lang-en">Asset</span>
-                  <span class="lang-ru">Девайс</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Custom Calculator Form -->
-            <form onsubmit="handleCalculate(event)" class="relative">
-              <div class="flex flex-col md:flex-row gap-4">
-                <div class="relative flex-1">
-                  <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-gray-500">
-                    <i data-lucide="terminal" class="w-5 h-5"></i>
-                  </div>
-                  <input
-                    type="text"
-                    id="sandbox-input"
-                    required
-                    placeholder="e.g. Build an AI SaaS platform"
-                    class="w-full bg-black/40 hover:bg-black/60 focus:bg-black/80 border border-white/10 focus:border-indigo-500/50 rounded-2xl py-4 pl-12 pr-4 text-sm text-white placeholder-gray-500 outline-none transition-all duration-300 shadow-inner"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-semibold rounded-2xl flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-indigo-600/10 cursor-pointer"
-                >
-                  <span class="lang-en">Run Pricing AI</span>
-                  <span class="lang-ru">Запустить ИИ-Оценку</span>
-                  <i data-lucide="sparkles" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </form>
-
-            <!-- Results display panels with transitions -->
-            <div id="sandbox-results-container" class="min-h-[160px] flex items-center justify-center rounded-2xl border border-white/5 bg-black/20 p-6">
-              
-              <!-- Empty state -->
-              <div id="sandbox-empty-state" class="text-center space-y-2 max-w-sm">
-                <div class="p-3 bg-white/5 rounded-2xl inline-flex text-gray-500 border border-white/5">
-                  <i data-lucide="cpu" class="w-6 h-6"></i>
-                </div>
-                <h5 class="text-sm font-semibold text-white">
-                  <span class="lang-en">Input custom details or select a preset, then hit 'Run Pricing AI'</span>
-                  <span class="lang-ru">Введите детали запроса или выберите шаблон и нажмите 'Запустить ИИ-Оценку'</span>
-                </h5>
-                <p class="text-xs text-gray-500">
-                  <span class="lang-en">This sandbox models real-world hardware, SaaS stacks, flights, and service overhead indices.</span>
-                  <span class="lang-ru">Песочница моделирует реальное оборудование, стеки SaaS, авиабилеты и накладные расходы.</span>
-                </p>
-              </div>
-
-              <!-- Calculating/Loading state -->
-              <div id="sandbox-loading-state" class="hidden w-full max-w-md text-center space-y-6 py-6">
-                <div class="flex justify-center">
-                  <div class="relative w-12 h-12 flex items-center justify-center">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-20"></span>
-                    <i data-lucide="cpu" class="w-8 h-8 text-indigo-400 animate-spin"></i>
-                  </div>
-                </div>
-                
-                <div class="space-y-2">
-                  <h5 class="text-sm font-semibold text-indigo-400 tracking-wider uppercase font-mono">
-                    <span class="lang-en">Estimating...</span>
-                    <span class="lang-ru">Оценка...</span>
-                  </h5>
-                  <div class="w-full bg-white/5 rounded-full h-1.5 overflow-hidden">
-                    <div id="sandbox-progress" class="bg-indigo-500 h-1.5 rounded-full w-0 transition-all duration-300"></div>
-                  </div>
-                </div>
-                
-                <!-- Terminal message outputs -->
-                <p id="sandbox-terminal-log" class="text-xs font-mono text-gray-500 tracking-tight h-4"></p>
-              </div>
-
-              <!-- Output Results -->
-              <div id="sandbox-output-state" class="hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-2">
-                <!-- Left panel: Big total cost -->
-                <div class="lg:col-span-5 p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-4 text-center lg:text-left h-full flex flex-col justify-center">
-                  <div class="space-y-1">
-                    <span id="sandbox-result-period" class="text-[10px] font-mono uppercase text-indigo-400 tracking-widest"></span>
-                    <h5 id="sandbox-result-title" class="text-lg font-bold text-white tracking-tight truncate"></h5>
-                  </div>
-                  <div class="text-5xl md:text-6xl font-black text-white flex items-center justify-center lg:justify-start gap-1 font-mono tracking-tight">
-                    <span id="sandbox-result-currency" class="text-indigo-400 font-medium text-3xl md:text-4xl">$</span>
-                    <span id="sandbox-result-total">0</span>
-                  </div>
-                  <div class="text-xs text-gray-500 flex items-center justify-center lg:justify-start gap-1.5">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
-                    <span class="lang-en">Grounding calibration passed</span>
-                    <span class="lang-ru">Данные верифицированы</span>
-                  </div>
-                </div>
-
-                <!-- Right panel: Breakdown bars and recommendations -->
-                <div class="lg:col-span-7 space-y-6">
-                  <div class="space-y-4">
-                    <h6 id="sandbox-breakdown-title" class="text-xs font-mono uppercase text-gray-400 tracking-widest border-b border-white/5 pb-2"></h6>
-                    
-                    <!-- Rows Container -->
-                    <div id="sandbox-breakdown-rows" class="space-y-3">
-                      <!-- Dynamically rendered via JS -->
-                    </div>
-                  </div>
-
-                  <!-- Advice box -->
-                  <div class="p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/10 flex items-start gap-3">
-                    <div class="p-1.5 bg-indigo-500/10 rounded-lg text-indigo-400 shrink-0">
-                      <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    </div>
-                    <p id="sandbox-result-tip" class="text-xs text-gray-400 leading-relaxed"></p>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
       </section>
 
       <!-- ABOUT ME SECTION -->
@@ -573,6 +407,9 @@
               <div class="flex gap-4">
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300" title="GitHub">
                   <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a href="https://t.me/Ka4hok" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-sky-400 transition-colors duration-300" title="Telegram">
+                  <i data-lucide="send" class="w-5 h-5"></i>
                 </a>
                 <a href="mailto:contact@ka4hok.ai" class="text-gray-400 hover:text-white transition-colors duration-300" title="Email">
                   <i data-lucide="mail" class="w-5 h-5"></i>
@@ -966,7 +803,20 @@
                       <span class="lang-en">Active Channels</span>
                       <span class="lang-ru">Активные каналы</span>
                     </div>
-                    <div class="text-sm font-semibold text-white">GitHub / LinkedIn</div>
+                    <div class="text-sm font-semibold text-white">GitHub</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="p-3 bg-[#24A1DE]/10 rounded-xl text-[#24A1DE]">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                      <span class="lang-en">Telegram Portal</span>
+                      <span class="lang-ru">Телеграм-аккаунт</span>
+                    </div>
+                    <a href="https://t.me/Ka4hok" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white hover:text-[#24A1DE] transition-colors">@Ka4hok</a>
                   </div>
                 </div>
               </div>

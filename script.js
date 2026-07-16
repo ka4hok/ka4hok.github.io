@@ -5,8 +5,6 @@ if (typeof lucide !== 'undefined') {
 
 // State Management
 let lang = localStorage.getItem('ka4hok_lang') || 'en';
-let activeCategory = 'startup';
-let count = 14832;
 
 // Update languages UI state
 function setLang(newLang) {
@@ -37,21 +35,10 @@ function updatePlaceholders() {
   const contactName = document.getElementById('contact-name');
   const contactEmail = document.getElementById('contact-email');
   const contactMessage = document.getElementById('contact-message');
-  const sandboxInput = document.getElementById('sandbox-input');
 
   if (contactName) contactName.placeholder = lang === 'en' ? 'Your Name' : 'Ваше имя';
   if (contactEmail) contactEmail.placeholder = lang === 'en' ? 'Email Address' : 'Email адрес';
   if (contactMessage) contactMessage.placeholder = lang === 'en' ? 'Your Message' : 'Ваше сообщение';
-
-  if (sandboxInput) {
-    if (activeCategory === 'startup') {
-      sandboxInput.placeholder = lang === 'en' ? 'e.g. Build an AI SaaS platform' : 'например, Создать AI SaaS платформу';
-    } else if (activeCategory === 'travel') {
-      sandboxInput.placeholder = lang === 'en' ? 'e.g. 10-day vacation in Switzerland' : 'например, 10-дневный отпуск в Швейцарии';
-    } else {
-      sandboxInput.placeholder = lang === 'en' ? 'e.g. Total cost of owning a Tesla Model 3' : 'например, Общая стоимость владения Tesla Model 3';
-    }
-  }
 }
 
 // Spotlight Cards hover glow effect
@@ -159,236 +146,6 @@ document.querySelectorAll('section').forEach(section => {
   observer.observe(section);
 });
 
-// Sandbox category selector
-function selectSandboxCategory(cat) {
-  activeCategory = cat;
-  
-  const categories = ['startup', 'travel', 'product'];
-  categories.forEach(c => {
-    const btn = document.getElementById(`sandbox-cat-${c}`);
-    if (btn) {
-      if (c === cat) {
-        btn.className = "px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 bg-white text-black shadow-md";
-      } else {
-        btn.className = "px-4 py-1.5 rounded-full uppercase tracking-wider transition-all duration-200 text-gray-400 hover:text-white";
-      }
-    }
-  });
-
-  // Hide output, show empty state
-  const emptyState = document.getElementById('sandbox-empty-state');
-  const loadingState = document.getElementById('sandbox-loading-state');
-  const outputState = document.getElementById('sandbox-output-state');
-
-  if (emptyState) emptyState.classList.remove('hidden');
-  if (loadingState) loadingState.classList.add('hidden');
-  if (outputState) outputState.classList.add('hidden');
-
-  updatePlaceholders();
-}
-
-// Form transmission handles
-function handleCalculate(e) {
-  e.preventDefault();
-  const input = document.getElementById('sandbox-input');
-  if (!input || !input.value.trim()) return;
-
-  const query = input.value.trim();
-
-  // UI States Switching
-  const emptyState = document.getElementById('sandbox-empty-state');
-  const outputState = document.getElementById('sandbox-output-state');
-  const loadingState = document.getElementById('sandbox-loading-state');
-
-  if (emptyState) emptyState.classList.add('hidden');
-  if (outputState) outputState.classList.add('hidden');
-  if (loadingState) loadingState.classList.remove('hidden');
-
-  // Progress Ticking
-  const progressEl = document.getElementById('sandbox-progress');
-  const terminalEl = document.getElementById('sandbox-terminal-log');
-  
-  if (progressEl) progressEl.style.width = '0%';
-  
-  const logs_en = [
-    "Initializing secure sandbox...",
-    "Calibrating machine learning indexes...",
-    "Synthesizing expense models...",
-    "Finalizing cost breakdown..."
-  ];
-  const logs_ru = [
-    "Инициализация безопасной песочницы...",
-    "Калибровка индексов машинного обучения...",
-    "Синтез моделей расходов...",
-    "Финальное распределение бюджета..."
-  ];
-  const logs = lang === 'en' ? logs_en : logs_ru;
-
-  let step = 0;
-  const progressTimer = setInterval(() => {
-    step += 4;
-    if (progressEl) progressEl.style.width = `${step}%`;
-    
-    if (terminalEl) {
-      if (step === 20) terminalEl.innerText = logs[0];
-      if (step === 50) terminalEl.innerText = logs[1];
-      if (step === 75) terminalEl.innerText = logs[2];
-      if (step === 95) terminalEl.innerText = logs[3];
-    }
-
-    if (step >= 100) {
-      clearInterval(progressTimer);
-      renderSandboxResults(query);
-    }
-  }, 40);
-}
-
-function renderSandboxResults(query) {
-  // Hide loading state, show outputs
-  const loadingState = document.getElementById('sandbox-loading-state');
-  if (loadingState) loadingState.classList.add('hidden');
-
-  const outputState = document.getElementById('sandbox-output-state');
-  if (outputState) outputState.classList.remove('hidden');
-
-  let title = query;
-  let items = [];
-  let breakdownTitle = lang === 'en' ? 'SaaS Bootstrap Cost (Year 1)' : 'Запуск SaaS стартапа (Год 1)';
-  let period = lang === 'en' ? 'Est. First Year Budget' : 'Бюджет первого года';
-  let tip = "";
-
-  const lowerQuery = query.toLowerCase();
-
-  // Computing Logic
-  if (activeCategory === 'travel' || lowerQuery.includes('trip') || lowerQuery.includes('travel') || lowerQuery.includes('vacation') || lowerQuery.includes('поезд') || lowerQuery.includes('путеш') || lowerQuery.includes('отпуск')) {
-    breakdownTitle = lang === 'en' ? 'Travel Budget Breakdown' : 'Распределение бюджета на поездку';
-    period = lang === 'en' ? 'Est. Total Trip Cost' : 'Итоговая стоимость поездки';
-    
-    const isPremium = lowerQuery.includes('luxury') || lowerQuery.includes('premium') || lowerQuery.includes('премиум') || lowerQuery.includes('люкс');
-    let multiplier = isPremium ? 2.5 : 1;
-
-    items = [
-      { name_en: 'Flights & Transit', name_ru: 'Перелеты и транспорт', cost: Math.round(650 * multiplier), percentage: 35, icon: '✈️' },
-      { name_en: 'Accommodation / Hotels', name_ru: 'Проживание / Отели', cost: Math.round(580 * multiplier), percentage: 31, icon: '🏨' },
-      { name_en: 'Dining & Food Experiences', name_ru: 'Питание и рестораны', cost: Math.round(350 * multiplier), percentage: 19, icon: '🍽️' },
-      { name_en: 'Activities & Sightseeing', name_ru: 'Развлечения и экскурсии', cost: Math.round(280 * multiplier), percentage: 15, icon: '🎟️' }
-    ];
-
-    const total = items.reduce((acc, i) => acc + i.cost, 0);
-    if (total > 4000) {
-      tip = lang === 'en' 
-        ? "AI Recommendation: High budget indicator. Booking flights 6 weeks in advance and choosing dynamic apartment spaces can yield up to 18% savings."
-        : "ИИ-Совет: Высокий бюджет. Бронирование билетов за 6 недель и выбор апартаментов вместо премиум-отелей сэкономят до 18%.";
-    } else {
-      tip = lang === 'en'
-        ? "AI Recommendation: Excellent budget model. Consider utilizing localized multi-day rail passes to minimize ground transit overhead."
-        : "ИИ-Совет: Оптимальный бюджет. Используйте локальные проездные на транспорт для минимизации расходов на передвижение.";
-    }
-
-  } else if (activeCategory === 'product' || lowerQuery.includes('buy') || lowerQuery.includes('phone') || lowerQuery.includes('laptop') || lowerQuery.includes('car') || lowerQuery.includes('tesla') || lowerQuery.includes('купить') || lowerQuery.includes('ноутбук') || lowerQuery.includes('машин')) {
-    breakdownTitle = lang === 'en' ? 'Total Cost of Ownership (1-Year)' : 'Общая стоимость владения (1 год)';
-    period = lang === 'en' ? 'Est. Annual Value' : 'Годовая оценка';
-    
-    let itemPrice = 1200;
-    if (lowerQuery.includes('car') || lowerQuery.includes('tesla') || lowerQuery.includes('vehicle') || lowerQuery.includes('машин') || lowerQuery.includes('тесл')) {
-      itemPrice = 48000;
-    } else if (lowerQuery.includes('macbook') || lowerQuery.includes('laptop') || lowerQuery.includes('computer') || lowerQuery.includes('ноутбук')) {
-      itemPrice = 2500;
-    }
-
-    items = [
-      { name_en: 'Upfront Purchase Price', name_ru: 'Стоимость покупки', cost: Math.round(itemPrice * 0.85), percentage: 85, icon: '📦' },
-      { name_en: 'Taxes & Setup', name_ru: 'Налоги и настройка', cost: Math.round(itemPrice * 0.08), percentage: 8, icon: '🧾' },
-      { name_en: 'Accessories & Upgrades', name_ru: 'Аксессуары и обновления', cost: Math.round(itemPrice * 0.05), percentage: 5, icon: '🔌' },
-      { name_en: 'Maintenance Index', name_ru: 'Индекс обслуживания', cost: Math.round(itemPrice * 0.02), percentage: 2, icon: '🛠️' }
-    ];
-
-    const total = items.reduce((acc, i) => acc + i.cost, 0);
-    if (total > 8000) {
-      tip = lang === 'en'
-        ? "AI Recommendation: Premium purchase index. Make sure to audit the year-over-year asset depreciation. Certified pre-owned alternatives are highly recommended."
-        : "ИИ-Совет: Премиальный индекс покупки. Оцените уровень амортизации товара за 1 год; рассмотрите покупку сертифицированной б/у техники.";
-    } else {
-      tip = lang === 'en'
-        ? "AI Recommendation: High value rating. Opt for certified manufacturer refurbished units to bypass up to 20% in standard margins."
-        : "ИИ-Совет: Отличная сделка. Покупка в официальных реновированных магазинах производителя сохранит до 20% бюджета без потери качества.";
-    }
-
-  } else {
-    // Startup / SaaS
-    breakdownTitle = lang === 'en' ? 'SaaS Bootstrap Cost (Year 1)' : 'Запуск SaaS стартапа (Год 1)';
-    period = lang === 'en' ? 'Est. First Year Budget' : 'Бюджет первого года';
-    
-    const isEnterprise = lowerQuery.includes('scale') || lowerQuery.includes('enterprise') || lowerQuery.includes('complex') || lowerQuery.includes('масштаб');
-    let multiplier = isEnterprise ? 4.5 : 1;
-
-    items = [
-      { name_en: 'Cloud Infrastructure & API Tokens', name_ru: 'Облака и токены ИИ API', cost: Math.round(1900 * multiplier), percentage: 22, icon: '☁️' },
-      { name_en: 'Development & Frameworks', name_ru: 'Разработка и лицензии', cost: Math.round(3400 * multiplier), percentage: 40, icon: '💻' },
-      { name_en: 'Marketing & Acquisition', name_ru: 'Маркетинг и трафик', cost: Math.round(2100 * multiplier), percentage: 25, icon: '📣' },
-      { name_en: 'Legal & Admin Stack', name_ru: 'Юридические расходы и админы', cost: Math.round(1100 * multiplier), percentage: 13, icon: '⚖️' }
-    ];
-
-    tip = lang === 'en'
-      ? "AI Recommendation: Lean startup architecture. Rely heavily on zero-fixed-cost services (Firebase Auth, Vercel edge runtime) to extend runway."
-      : "ИИ-Совет: Максимально экономичный стек. Используйте бесплатные тарифные планы облаков (Firebase Auth, Vercel) для увеличения срока жизни проекта.";
-  }
-
-  const totalSum = items.reduce((acc, i) => acc + i.cost, 0);
-
-  // Render Titles
-  const resTitle = document.getElementById('sandbox-result-title');
-  const resPeriod = document.getElementById('sandbox-result-period');
-  const bdownTitle = document.getElementById('sandbox-breakdown-title');
-  const resTip = document.getElementById('sandbox-result-tip');
-
-  if (resTitle) resTitle.innerText = title;
-  if (resPeriod) resPeriod.innerText = period;
-  if (bdownTitle) bdownTitle.innerText = breakdownTitle;
-  if (resTip) resTip.innerText = tip;
-
-  // Animate counter for total cost
-  const totalValEl = document.getElementById('sandbox-result-total');
-  if (totalValEl) animateValue(totalValEl, 0, totalSum, 1000);
-
-  // Render Breakdown items
-  const breakdownRows = document.getElementById('sandbox-breakdown-rows');
-  if (breakdownRows) {
-    breakdownRows.innerHTML = '';
-    
-    items.forEach((item, index) => {
-      const row = document.createElement('div');
-      row.className = 'space-y-1.5';
-      
-      const label = lang === 'en' ? item.name_en : item.name_ru;
-      
-      row.innerHTML = `
-        <div class="flex justify-between items-center text-xs">
-          <span class="text-gray-300 font-medium flex items-center gap-1.5">
-            <span>${item.icon}</span> ${label}
-          </span>
-          <span class="font-mono text-white font-semibold">$${item.cost.toLocaleString()}</span>
-        </div>
-        <div class="w-full bg-white/5 rounded-full h-1 overflow-hidden">
-          <div class="bg-indigo-500 h-1 rounded-full transition-all duration-1000" style="width: 0%" id="bar-${index}"></div>
-        </div>
-      `;
-      breakdownRows.appendChild(row);
-
-      // Stagger row bar widths loading
-      setTimeout(() => {
-        const bar = document.getElementById(`bar-${index}`);
-        if (bar) bar.style.width = `${item.percentage}%`;
-      }, 50 + index * 100);
-    });
-  }
-
-  // Parse Lucide Icons newly added if any
-  if (typeof lucide !== 'undefined') {
-    lucide.createIcons();
-  }
-}
-
 // Copy email to clipboard
 function handleCopyEmail() {
   navigator.clipboard.writeText('contact@ka4hok.ai');
@@ -458,8 +215,6 @@ function handleContactSubmit(e) {
 
 // Ensure functions are globally accessible (needed for inline HTML event attributes on GitHub pages / static HTML)
 window.setLang = setLang;
-window.selectSandboxCategory = selectSandboxCategory;
-window.handleCalculate = handleCalculate;
 window.handleCopyEmail = handleCopyEmail;
 window.handleContactSubmit = handleContactSubmit;
 
