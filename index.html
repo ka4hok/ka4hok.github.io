@@ -194,7 +194,7 @@
                 <span class="lang-ru">Проектов</span>
               </div>
               <div class="text-3xl font-extrabold text-white flex items-baseline gap-1">
-                <span class="stat-counter" data-target="2">2</span>
+                <span class="stat-counter" data-target="3">3</span>
                 <span class="text-indigo-400 text-lg">+</span>
               </div>
             </div>
@@ -259,7 +259,7 @@
         </div>
 
         <!-- Projects Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="projects-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
           <!-- Card 1: HowMuch AI -->
           <div
             id="project-card-howmuch-ai"
@@ -320,7 +320,61 @@
             </div>
           </div>
 
-          <!-- Card 2: Travel AI -->
+          <!-- Card 2: FPSForge -->
+          <div
+            id="project-card-fpsforge"
+            class="spotlight-card p-6 h-[290px] flex flex-col justify-between rounded-3xl bg-white/[0.03] border border-white/10 hover:border-indigo-500/40 transition-all duration-300 shadow-xl group"
+          >
+            <div class="space-y-5">
+              <!-- Icon & Status -->
+              <div class="flex justify-between items-start">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 inline-flex text-fuchsia-400">
+                  <i data-lucide="monitor" class="w-6 h-6"></i>
+                </div>
+                <div class="flex gap-2">
+                  <span 
+                    class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20"
+                  >
+                    <span class="lang-en">Live</span>
+                    <span class="lang-ru">Работает</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Name & Desc -->
+              <div class="space-y-2">
+                <h4 class="text-xl font-bold text-white group-hover:text-indigo-300 transition-colors duration-300">
+                  FPSForge
+                </h4>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  <span class="lang-en">An immersive PC assembly sandbox and gaming performance estimator designed to optimize FPS relative to budget.</span>
+                  <span class="lang-ru">Иммерсивный симулятор сборки ПК и калькулятор игрового FPS в реальном времени под ваш бюджет.</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Footer Action inside Card -->
+            <div class="pt-6 border-t border-white/5 mt-auto flex justify-between items-center relative z-10">
+              <span class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">
+                <span class="lang-en">PC Hardware Estimator</span>
+                <span class="lang-ru">Оценка комплектующих ПК</span>
+              </span>
+              
+              <a 
+                href="https://fpsforge-local-pc-bu-f6od.bolt.host/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 text-xs font-semibold rounded-full border border-white/10 bg-indigo-500/10 text-white hover:bg-white hover:text-black hover:border-white transition-all duration-300 flex items-center gap-1.5 cursor-pointer"
+                title="Open FPSForge Website"
+              >
+                <span class="lang-en">Open App</span>
+                <span class="lang-ru">Открыть</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Travel AI -->
           <div
             id="project-card-travel-ai"
             class="spotlight-card p-6 h-[290px] flex flex-col justify-between rounded-3xl bg-white/[0.03] border border-white/10 hover:border-indigo-500/40 transition-all duration-300 shadow-xl group"
@@ -434,7 +488,7 @@
             <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col justify-between hover:border-indigo-500/20 transition-colors duration-300">
               <i data-lucide="cpu" class="w-5 h-5 text-purple-400"></i>
               <div class="space-y-1 mt-6">
-                <div class="text-2xl font-bold text-white">2</div>
+                <div class="text-2xl font-bold text-white">3</div>
                 <div class="text-[10px] text-gray-500 uppercase tracking-wider font-mono">
                   <span class="lang-en">ACTIVE CORE</span>
                   <span class="lang-ru">АКТИВНЫХ ЯДЕРА</span>
